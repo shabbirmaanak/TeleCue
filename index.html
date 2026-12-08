@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TeleCue</title>
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Editor: write, paste or load a script -->
+  <main id="editor" class="view">
+    <header class="editor-head">
+      <h1>TeleCue</h1>
+      <p class="tagline">A teleprompter that runs in your browser.</p>
+    </header>
+
+    <div class="editor-tools">
+      <label class="btn">
+        Open file
+        <input id="file-input" type="file"
+          accept=".txt,.md,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      </label>
+      <button id="clear-btn" class="btn" type="button">Clear</button>
+      <span id="word-count" class="muted"></span>
+    </div>
+    <p id="file-status" class="status" role="status" aria-live="polite" hidden></p>
+
+    <textarea id="script-input" dir="auto" spellcheck="false"
+      placeholder="Paste or type your script here, or open a Word (.docx), PDF or text file. Lisan ud Dawat, Arabic, Urdu and English all work."></textarea>
+
+    <div class="editor-settings">
+      <label class="field">
+        Font
+        <select id="font-select">
+          <option value="naskh">Naskh (built in)</option>
+          <option value="sans">System sans-serif</option>
+          <option value="custom" disabled>Your font (add one)</option>
+        </select>
+      </label>
+      <label class="btn">
+        Add your own font
+        <input id="font-input" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+      </label>
+      <label class="field check">
+        <input id="countdown-toggle" type="checkbox" checked>
+        3-second countdown
+      </label>
+    </div>
+
+    <div class="editor-foot">
+      <button id="start-btn" class="btn primary" type="button">Start prompting</button>
+      <span class="muted">Your script and fonts stay in this browser. Nothing is uploaded.</span>
+    </div>
+  </main>
+
+  <!-- Prompter: the scrolling script -->
+  <section id="prompter" class="view" hidden>
+    <div id="viewport">
+      <div id="script-text"></div>
+    </div>
+    <div id="guide" aria-hidden="true"></div>
+    <div id="progress"><div id="progress-bar"></div></div>
+
+    <div id="controls">
+      <button id="back-btn" class="ctl" type="button" title="Back to editor (Esc)">&larr; Edit</button>
+      <button id="play-btn" class="ctl primary" type="button" title="Play / pause (Space)">Play</button>
+      <button id="restart-btn" class="ctl" type="button" title="Back to top (Home)">&#8634; Top</button>
+
+      <label class="ctl-group" title="Speed (Up / Down arrows)">
+        Speed
+        <input id="speed" type="range" min="1" max="20" step="1">
+        <output id="speed-out"></output>
+      </label>
+
+      <label class="ctl-group" title="Text size (+ / -)">
+        Size
+        <input id="size" type="range" min="16" max="160" step="2">
+        <output id="size-out"></output>
+      </label>
+
+      <label class="ctl-group width-group" title="Text width ([ / ])">
+        Width
+        <input id="width" type="range" min="40" max="100" step="5">
+        <output id="width-out"></output>
+      </label>
+
+      <button id="mirror-btn" class="ctl" type="button" title="Mirror for teleprompter glass (M)">Mirror</button>
+      <button id="flip-btn" class="ctl" type="button" title="Flip upside down (V)">Flip</button>
+      <button id="fs-btn" class="ctl" type="button" title="Full screen (F)">Full screen</button>
+      <button id="help-btn" class="ctl" type="button" title="Keyboard shortcuts (?)">?</button>
+    </div>
+
+    <div id="countdown" hidden></div>
+
+    <div id="help" hidden>
+      <div class="help-card">
+        <h2>Keyboard shortcuts</h2>
+        <dl>
+          <dt>Space</dt><dd>Play / pause</dd>
+          <dt>&uarr; / &darr;</dt><dd>Faster / slower</dd>
+          <dt>&larr; / &rarr;</dt><dd>Nudge back / forward a line</dd>
+          <dt>Page Up / Page Down</dt><dd>Jump a screen back / forward</dd>
+          <dt>Home</dt><dd>Back to the top</dd>
+          <dt>+ / &minus;</dt><dd>Bigger / smaller text</dd>
+          <dt>[ / ]</dt><dd>Narrower / wider text</dd>
+          <dt>M</dt><dd>Mirror (for teleprompter glass)</dd>
+          <dt>V</dt><dd>Flip upside down</dd>
+          <dt>F</dt><dd>Full screen</dd>
+          <dt>H</dt><dd>Hide / show the control bar</dd>
+          <dt>Esc</dt><dd>Back to the editor</dd>
+          <dt>?</dt><dd>Show / hide this help</dd>
+        </dl>
+        <p class="muted">The mouse wheel or a swipe also moves the script.</p>
+        <button id="help-close" class="btn" type="button">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="import.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
