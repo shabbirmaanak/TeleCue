@@ -24,6 +24,8 @@
   }
 
   // Word: one paragraph per Word paragraph, separated by a blank line.
+  // Letters come in exactly as typed, so Lisan ud Dawat text, vowel marks
+  // and special letters stay correct.
   async function docx(file) {
     await loadScript("vendor/mammoth.browser.min.js");
     const result = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
@@ -50,9 +52,29 @@
       const page = await doc.getPage(n);
       // Keep Arabic ligatures such as lam-alef as they are; unshape() handles them.
       const content = await page.getTextContent({ disableNormalization: true });
+      for (const it of content.items) it.str = cleanPiece(it.str || "");
       pages.push(pageToParagraphs(content.items));
     }
-    return pages.filter(Boolean).join("\n\n").trim();
+    const text = pages.filter(Boolean).join("\n\n").trim();
+    // Letters the PDF draws but doesn't say which letter they are come out as
+    // U+FFFD, so they can be found and fixed instead of silently vanishing.
+    const unreadable = (text.match(/\uFFFD/g) || []).length;
+    return { text, unreadable };
+  }
+
+  // Arabic vowel marks and other marks that sit on a letter.
+  const MARK = "\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u08CA-\u08E1\u08E3-\u08FF";
+  const LEADING_MARKS = new RegExp(`^([${MARK}]+)([^\\s${MARK}])`);
+  function cleanPiece(str) {
+    return str
+      // A glyph the PDF gives no letter for.
+      .replace(/\u0000/g, "\uFFFD")
+      // Other control characters some PDF makers leave in.
+      .replace(/[\u0001-\u0008\u000B-\u001F]/g, "")
+      // A mark always comes after its letter. Some PDFs store a letter with
+      // its vowel marks as one piece written backwards (kasra, then meem), so
+      // put the letter first again.
+      .replace(LEADING_MARKS, "$2$1");
   }
 
   // Arabic-script letters, including Lisan ud Dawat and Urdu additions.

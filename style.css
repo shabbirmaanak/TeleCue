@@ -25,6 +25,59 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* More built-in fonts, all SIL Open Font License (see fonts/OFL-*.txt).
+   A browser downloads a font file only when that font is picked.
+   Amiri: classical Naskh in the style of Bulaq press books.
+   Scheherazade New: SIL's Naskh with very wide coverage of extra letters and marks. */
+@font-face {
+  font-family: "TeleCue Amiri";
+  src: url("fonts/amiri-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "TeleCue Amiri";
+  src: url("fonts/amiri-arabic-700-normal.woff2") format("woff2");
+  font-weight: 700; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "TeleCue Amiri";
+  src: url("fonts/amiri-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "TeleCue Amiri";
+  src: url("fonts/amiri-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "TeleCue Scheherazade";
+  src: url("fonts/scheherazade-new-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "TeleCue Scheherazade";
+  src: url("fonts/scheherazade-new-arabic-700-normal.woff2") format("woff2");
+  font-weight: 700; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "TeleCue Scheherazade";
+  src: url("fonts/scheherazade-new-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "TeleCue Scheherazade";
+  src: url("fonts/scheherazade-new-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --script-font: "TeleCue Naskh", "Noto Naskh Arabic", serif;
   --bg: #0b0b0c;
@@ -35,6 +88,8 @@
   --accent: #f2c94c;
   --font-size: 64px;
   --text-width: 80%;
+  --line-height: 1.6;  /* more room for vowel marks when needed */
+  --script-weight: 700;
   color-scheme: dark;
 }
 
@@ -99,6 +154,17 @@ html, body {
 }
 .field.check input { width: 20px; height: 20px; accent-color: var(--accent); }
 .status { margin: 0; padding: 0.6rem 0.8rem; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); font-size: 0.95rem; }
+.font-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.font-list li {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.7rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel); font-size: 0.9rem;
+}
+.font-list button {
+  font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer;
+  min-width: 32px; min-height: 32px; border-radius: 999px;
+}
+.font-list button:hover { color: var(--fg); background: var(--line); }
 .status.error { border-color: #d0605e; color: #f0a8a6; }
 
 #script-input {
@@ -110,12 +176,15 @@ html, body {
   padding: 1rem;
   font: inherit;
   font-size: 1.3rem;
-  line-height: 1.8;
+  line-height: calc(var(--line-height) + 0.2);
   color: var(--fg);
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+/* Automatic direction: each paragraph of the script box runs right to left or
+   left to right on its own, as it will in the prompter. */
+#script-input[dir="auto"] { unicode-bidi: plaintext; text-align: start; }
 #script-input.dragover { border-color: var(--accent); }
 
 /* ---------- Prompter ---------- */
@@ -148,8 +217,8 @@ html, body {
   padding: 35dvh 0 65dvh;
   font-family: var(--script-font);
   font-size: var(--font-size);
-  line-height: 1.6; /* room for Arabic-script dots and vowel marks */
-  font-weight: 700;
+  line-height: var(--line-height); /* room for Arabic-script dots and vowel marks */
+  font-weight: var(--script-weight);
   text-align: start;
   white-space: pre-wrap;
   overflow-wrap: break-word;
@@ -164,7 +233,7 @@ html, body {
   right: 0;
   top: 35vh;
   top: 35dvh;
-  height: calc(var(--font-size) * 1.6);
+  height: calc(var(--font-size) * var(--line-height));
   border-top: 2px solid rgba(242, 201, 76, 0.35);
   border-bottom: 2px solid rgba(242, 201, 76, 0.35);
   background: rgba(242, 201, 76, 0.06);

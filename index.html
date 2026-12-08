@@ -33,20 +33,46 @@
       <label class="field">
         Font
         <select id="font-select">
-          <option value="naskh">Naskh (built in)</option>
-          <option value="sans">System sans-serif</option>
-          <option value="custom" disabled>Your font (add one)</option>
+          <optgroup label="Built in">
+            <option value="naskh">Noto Naskh Arabic</option>
+            <option value="amiri">Amiri</option>
+            <option value="scheherazade">Scheherazade New</option>
+            <option value="sans">System sans-serif</option>
+          </optgroup>
+          <optgroup id="custom-fonts" label="Your fonts" hidden></optgroup>
         </select>
       </label>
       <label class="btn">
         Add your own font
-        <input id="font-input" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+        <input id="font-input" type="file" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
+      </label>
+      <label class="field">
+        Direction
+        <select id="dir-select">
+          <option value="auto">Automatic</option>
+          <option value="rtl">Right to left</option>
+          <option value="ltr">Left to right</option>
+        </select>
+      </label>
+      <label class="field">
+        Line spacing
+        <select id="spacing-select">
+          <option value="1.4">Tight</option>
+          <option value="1.6">Normal</option>
+          <option value="1.9">Roomy</option>
+          <option value="2.2">Extra (heavy vowel marks)</option>
+        </select>
+      </label>
+      <label class="field check">
+        <input id="bold-toggle" type="checkbox" checked>
+        Bold
       </label>
       <label class="field check">
         <input id="countdown-toggle" type="checkbox" checked>
         3-second countdown
       </label>
     </div>
+    <ul id="font-list" class="font-list" aria-label="Your fonts" hidden></ul>
 
     <div class="editor-foot">
       <button id="start-btn" class="btn primary" type="button">Start prompting</button>
