@@ -31,5 +31,5 @@ Other features drive the prompter through `window.TeleCue` (see the bottom of `a
 ## Licences
 
 - Fonts: SIL Open Font License 1.1 (`fonts/OFL-*.txt`)
-- mammoth.js: BSD-2-Clause
-- PDF.js: Apache-2.0
+- mammoth.js: BSD-2-Clause (`vendor/mammoth-LICENSE.txt`)
+- PDF.js 3.11: Apache-2.0 (`vendor/pdfjs/LICENSE.txt`)
